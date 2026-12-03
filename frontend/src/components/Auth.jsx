@@ -6,6 +6,7 @@ import './Auth.css'
 function Auth({ onLogin }) {
     const [isLogin, setIsLogin] = useState(true)
     const [loading, setLoading] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState('')
     const [success, setSuccess] = useState('')
 
@@ -270,21 +271,45 @@ function Auth({ onLogin }) {
                                     Password
                                 </label>
 
-                                <input
-                                    id="auth-password"
-                                    type="password"
-                                    name="password"
-                                    placeholder="Enter your password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    autoComplete={
-                                        isLogin
-                                            ? 'current-password'
-                                            : 'new-password'
-                                    }
-                                    required
-                                    minLength={6}
-                                />
+                                <div style={{ position: 'relative' }}>
+                                    <input
+                                        id="auth-password"
+                                        type={showPassword ? 'text' : 'password'}
+                                        name="password"
+                                        placeholder="Enter your password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        autoComplete={
+                                            isLogin
+                                                ? 'current-password'
+                                                : 'new-password'
+                                        }
+                                        required
+                                        minLength={6}
+                                        style={{ paddingRight: '75px' }}
+                                    />
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(previous => !previous)}
+                                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                        style={{
+                                            position: 'absolute',
+                                            right: '12px',
+                                            top: '50%',
+                                            transform: 'translateY(-50%)',
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: '#9274f7',
+                                            cursor: 'pointer',
+                                            fontSize: '13px',
+                                            fontWeight: '600',
+                                            padding: '5px'
+                                        }}
+                                    >
+                                        {showPassword ? 'Hide' : 'Show'}
+                                    </button>
+                                </div>
                             </div>
 
                             {error && (
