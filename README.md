@@ -1,164 +1,105 @@
-# MockMate AI 🎯
+# MockMate AI — AI-Powered Interview Preparation Platform
 
-**AI-Powered Interview Preparation Platform**
+**Practice smarter. Improve faster. Get interview-ready.**
 
-MockMate AI is a full-stack interview preparation platform designed to help candidates practice interviews, improve their communication and technical skills, and track their preparation progress with AI-powered feedback.
+MockMate AI is an AI-powered interview preparation platform that helps candidates practice technical, HR, behavioral, and mixed interviews. It generates interview questions, evaluates submitted answers, tracks performance, and provides personalized improvement insights.
 
-The platform combines AI-generated interview questions, voice-based interview practice, answer evaluation, personalized improvement roadmaps, and performance analytics in one place.
+**Live Demo:** https://mockmate-ai-frontend.onrender.com
 
-## ✨ Features
+**Backend:** https://mockmate-ai-backend-us.onrender.com
 
-### 1. AI-Powered Mock Interviews
-- Generate interview questions based on role, experience, difficulty, and interview type.
-- Supports Technical, HR, Behavioral, and custom interview types.
-- Evaluate answers and receive AI-generated feedback.
-- Track interview progress and results.
+## Key Features
 
-### 2. Voice Interview
-- Practice interviews using voice interaction.
-- Listen to AI-generated questions.
-- Respond using speech recognition.
-- Experience adaptive follow-up questions.
-- Review completed voice interview reports.
+- **AI Interview Generation:** Generate personalized interview questions based on role, experience, interview type, and difficulty.
+- **Multiple Interview Types:** Technical, HR, Behavioral, and Mixed interviews.
+- **AI Answer Evaluation:** Receive AI-powered feedback and scores for submitted answers.
+- **Interview History:** Review previous interview sessions and results.
+- **Performance Analytics:** Track scores and monitor interview performance.
+- **Personalized Insights:** Identify strengths, weaknesses, and areas for improvement.
+- **Authentication:** Secure registration and login using JWT-based authentication.
+- **Notifications:** Stay informed through the notification system.
+- **Voice Interview Practice:** Practice interviews with voice-based interaction.
+- **Smart Practice:** Improve interview readiness with focused practice features.
 
-### 3. Smart Practice Mode
-- Practice specific topics based on identified improvement areas.
-- Generate topic-focused questions.
-- Receive AI-powered answer evaluation.
-- Track practice results.
-
-### 4. Personalized Improvement Roadmap
-- Identify strengths and weaknesses from interview performance.
-- Generate personalized improvement tasks.
-- Track task progress.
-- Start Smart Practice directly from roadmap topics.
-
-### 5. Performance Analytics
-- View interview history and individual interview reports.
-- Analyze performance across interview types.
-- Track scores and improvement trends.
-- View AI-generated strengths, weaknesses, and recommendations.
-
-### 6. Authentication and Notifications
-- User registration and login.
-- JWT-based authentication.
-- Refresh token support.
-- Password hashing using BCrypt.
-- Database-backed notifications and read status.
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React, JavaScript, CSS |
-| Backend | Java, Spring Boot |
-| Database | MySQL |
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL / TiDB Cloud |
+| Authentication | Spring Security, JWT |
 | AI Integration | Google Gemini API |
-| Authentication | Spring Security, JWT, BCrypt |
-| Build Tools | Maven, npm |
-| Development Tools | IntelliJ IDEA, VS Code |
+| Build Tool | Maven |
+| Deployment | Render |
 
-## 🏗️ Project Architecture
+## Application Architecture
 
 ```text
-MockMate-AI/
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── index.html
-│
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/interview/interview/
-│       └── resources/
-│
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
-├── .gitignore
-└── README.md
+                 User
+                  |
+                  v
+          React Frontend
+                  |
+             REST APIs
+                  |
+                  v
+          Spring Boot Backend
+             /          \
+            v            v
+       MySQL / TiDB   Gemini API
+            |            |
+            v            v
+       User Data     AI Questions
+       Interview     Answer Evaluation
+       History       Feedback
 ```
 
-## ⚙️ Getting Started
+## How It Works
+
+1. Create an account or log in.
+2. Select your job role and interview preferences.
+3. Start an AI-generated mock interview.
+4. Answer the questions.
+5. Submit your answers for AI evaluation.
+6. Review your scores, feedback, and performance insights.
+
+## Getting Started
 
 ### Prerequisites
 
-Install the following:
-
-- Java JDK 21
+- Java 21
 - Node.js and npm
-- MySQL 8
-- Git
+- MySQL database or TiDB Cloud account
 - Google Gemini API key
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MockMate-AI.git
+git clone https://github.com/yash18-14/MockMate-AI.git
 cd MockMate-AI
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
+### 2. Run the Backend
 
-### 2. Configure MySQL
-
-Create the database:
-
-```sql
-CREATE DATABASE mydb;
-```
-
-The application uses Spring Data JPA for database operations.
-
-### 3. Configure Environment Variables
-
-The backend requires these environment variables:
-
-| Variable | Description |
-|---|---|
-| DB_URL | MySQL JDBC connection URL |
-| DB_USERNAME | MySQL username |
-| DB_PASSWORD | MySQL password |
-| JWT_SECRET | Strong JWT signing secret |
-| GEMINI_API_KEY | Google Gemini API key |
-
-Example values for local development:
+Configure the required environment variables in your IDE or terminal:
 
 ```text
-DB_URL=jdbc:mysql://localhost:3306/mydb
-DB_USERNAME=your_mysql_username
-DB_PASSWORD=your_mysql_password
-JWT_SECRET=your_long_random_secret
+DB_URL=your_database_jdbc_url
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+JWT_SECRET=your_secure_jwt_secret
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-**Security:** Never commit actual credentials or API keys to GitHub.
-
-### 4. Run the Backend
-
-From the project root:
+Run the Spring Boot application from the project root:
 
 **Windows:**
-
-```powershell
+```bash
 .\mvnw.cmd spring-boot:run
 ```
 
-The backend runs on:
-
-```text
-http://localhost:8080
-```
-
-Ensure the required environment variables are configured before starting the application.
-
-### 5. Run the Frontend
+### 3. Run the Frontend
 
 Open another terminal:
 
@@ -168,30 +109,28 @@ npm install
 npm run dev
 ```
 
-The frontend runs at the Vite development URL, usually:
+Open the local URL displayed by Vite in your browser.
 
-```text
-http://localhost:5173
-```
+## Deployment
 
-## 🔐 Security
+MockMate AI is deployed using Render:
 
-- Passwords are hashed using BCrypt.
-- JWT-based authentication protects secured endpoints.
-- Refresh tokens support session renewal.
-- Sensitive configuration is supplied through environment variables.
-- Secret files and build artifacts are excluded through `.gitignore`.
+- Frontend: Render Static Site
+- Backend: Render Web Service
+- Database: TiDB Cloud
 
-## 🎯 Project Objective
+## Project Goals
 
-MockMate AI aims to make interview preparation more structured and effective by combining realistic interview practice, AI-driven evaluation, personalized learning recommendations, and performance tracking.
+The goal of MockMate AI is to make interview preparation more accessible, interactive, and personalized through AI-powered practice and performance analysis.
 
-## 👨‍💻 Author
+## Author
 
 **Yash Kumar**
 
-B.Tech Student | Aspiring Software Developer
+B.Tech Student | Java Backend Development | Full-Stack Development
+
+GitHub: https://github.com/yash18-14
 
 ---
 
-*Built with Java, Spring Boot, React, MySQL, and Google Gemini AI.*
+*Built with Java, React, Spring Boot, and Google Gemini AI.*
