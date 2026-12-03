@@ -1,0 +1,555 @@
+
+.smart-practice-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 0 55px;
+    color: #f4f6fc;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* Back button */
+.practice-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #28354b;
+    background: #141c2e;
+    color: #b9c5d8;
+    padding: 11px 17px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: all .2s ease;
+}
+
+.practice-back:hover {
+    background: #1c2940;
+    border-color: #8170f5;
+    color: #fff;
+    transform: translateX(-2px);
+}
+
+/* Main cards */
+.practice-setup,
+.practice-question-card,
+.practice-summary {
+    background: #141c2e;
+    border: 1px solid #28354b;
+    border-radius: 20px;
+    padding: 38px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+.practice-setup {
+    max-width: 650px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.practice-setup::before,
+.practice-summary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #8170f5, #55c2d8);
+}
+
+.practice-eyebrow {
+    display: inline-block;
+    color: #a99cff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 14px;
+}
+
+.practice-setup h1,
+.practice-summary h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: #f4f6fc;
+    letter-spacing: -.7px;
+}
+
+.practice-setup > p,
+.practice-summary > p {
+    color: #a8b3c7;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+/* Selected topic */
+.practice-topic {
+    padding: 22px;
+    background: rgba(129,112,245,.09);
+    border: 1px solid rgba(129,112,245,.25);
+    border-radius: 14px;
+    margin-bottom: 26px;
+    position: relative;
+}
+
+.practice-topic span {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #a99cff;
+    font-weight: 800;
+}
+
+.practice-topic h2 {
+    margin: 10px 0 0;
+    font-size: 21px;
+    color: #f4f6fc;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Form fields */
+.practice-setup label {
+    display: block;
+    color: #d0d8e6;
+    font-size: 13px;
+    font-weight: 650;
+    margin: 20px 0 9px;
+}
+
+.practice-setup select {
+    width: 100%;
+    padding: 14px;
+    background: #0e1628;
+    border: 1px solid #334158;
+    border-radius: 10px;
+    color: #f4f6fc;
+    outline: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.practice-setup select:focus {
+    border-color: #8170f5;
+    box-shadow: 0 0 0 3px rgba(129,112,245,.13);
+}
+
+.practice-setup select option {
+    background: #141c2e;
+    color: #f4f6fc;
+}
+
+/* Primary action */
+.practice-primary {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px 20px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: #8170f5;
+    color: #fff;
+    font-weight: 750;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.practice-primary:hover:not(:disabled) {
+    background: #9385ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(129,112,245,.22);
+}
+
+.practice-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.practice-primary:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Error */
+.practice-error {
+    color: #ff9299;
+    background: rgba(240,113,120,.09);
+    border: 1px solid rgba(240,113,120,.2);
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+/* Question screen */
+.practice-question-card {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.practice-question-card > .practice-eyebrow {
+    margin-bottom: 18px;
+}
+
+.practice-question-progress {
+    color: #a8b3c7;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.practice-progress-track {
+    width: 100%;
+    height: 7px;
+    background: #26334a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+.practice-progress-track > div {
+    height: 100%;
+    background: linear-gradient(90deg, #8170f5, #55c2d8);
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+
+.practice-question-card > h1 {
+    font-size: 25px;
+    line-height: 1.55;
+    font-weight: 700;
+    margin: 0 0 26px;
+    color: #f4f6fc;
+    letter-spacing: -.3px;
+}
+
+/* Answer textarea */
+.practice-question-card textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 180px;
+    padding: 18px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid #334158;
+    background: #0e1628;
+    color: #f4f6fc;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.practice-question-card textarea:focus {
+    border-color: #8170f5;
+    box-shadow: 0 0 0 3px rgba(129,112,245,.12);
+}
+
+.practice-question-card textarea::placeholder {
+    color: #718099;
+}
+
+/* AI evaluation */
+.practice-evaluation {
+    margin-top: 25px;
+    padding: 27px;
+    border: 1px solid rgba(129,112,245,.25);
+    background: #19243a;
+    border-radius: 15px;
+}
+
+.practice-evaluation-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    min-height: 76px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: rgba(129,112,245,.13);
+    border: 1px solid rgba(129,112,245,.28);
+    font-size: 27px;
+    font-weight: 850;
+    color: #b5a8ff;
+    margin-bottom: 12px;
+}
+
+.practice-evaluation h2,
+.practice-evaluation h3 {
+    font-size: 15px;
+    margin: 20px 0 9px;
+    color: #c4baff;
+    font-weight: 750;
+}
+
+.practice-evaluation p {
+    color: #b5c0d2;
+    line-height: 1.8;
+    font-size: 14px;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* Final summary */
+.practice-summary {
+    max-width: 850px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.practice-summary > p {
+    margin-bottom: 20px;
+}
+
+.practice-score {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0;
+    padding: 25px;
+    background: #19243a;
+    border: 1px solid #334158;
+    border-radius: 15px;
+}
+
+.practice-score strong {
+    font-size: 54px;
+    line-height: 1;
+    color: #b5a8ff;
+    font-weight: 850;
+}
+
+.practice-score span {
+    color: #a8b3c7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.practice-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.practice-summary-stats div {
+    padding: 22px;
+    background: #19243a;
+    border: 1px solid #28354b;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.practice-summary-stats strong {
+    font-size: 27px;
+    color: #f4f6fc;
+    font-weight: 800;
+}
+
+.practice-summary-stats span {
+    font-size: 12px;
+    color: #a8b3c7;
+}
+
+/* Answer review */
+.practice-results {
+    margin-top: 10px;
+}
+
+.practice-results h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #f4f6fc;
+    font-weight: 750;
+}
+
+.practice-results article {
+    padding: 23px;
+    margin-bottom: 15px;
+    background: #19243a;
+    border: 1px solid #28354b;
+    border-radius: 13px;
+    transition: border-color .2s ease;
+}
+
+.practice-results article:hover {
+    border-color: #43516b;
+}
+
+.practice-result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.practice-result-heading h3 {
+    font-size: 15px;
+    color: #dce4f1;
+    margin: 0;
+}
+
+.practice-result-heading strong {
+    color: #b5a8ff;
+    background: rgba(129,112,245,.12);
+    border: 1px solid rgba(129,112,245,.2);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.practice-results article p {
+    color: #aebbd0;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.practice-results article > div:not(.practice-result-heading) {
+    margin-top: 19px;
+    padding-top: 15px;
+    border-top: 1px solid #28354b;
+}
+
+.practice-results article > div strong {
+    color: #b5a8ff;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .2px;
+}
+
+/* Keyboard focus */
+.practice-back:focus-visible,
+.practice-primary:focus-visible,
+.practice-setup select:focus-visible {
+    outline: 2px solid #55c2d8;
+    outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .smart-practice-page {
+        padding: 24px 20px 45px;
+    }
+}
+
+@media (max-width: 650px) {
+    .smart-practice-page {
+        padding: 15px 14px 30px;
+    }
+
+    .practice-setup,
+    .practice-question-card,
+    .practice-summary {
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .practice-setup h1,
+    .practice-summary h1 {
+        font-size: 26px;
+    }
+
+    .practice-question-card > h1 {
+        font-size: 20px;
+    }
+
+    .practice-question-card textarea {
+        min-height: 150px;
+    }
+
+    .practice-evaluation {
+        padding: 19px;
+    }
+
+    .practice-score {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .practice-score strong {
+        font-size: 43px;
+    }
+
+    .practice-summary-stats {
+        gap: 10px;
+    }
+
+    .practice-summary-stats div {
+        padding: 16px;
+    }
+
+    .practice-results article {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+    .practice-summary-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-score {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .smart-practice-page *,
+    .smart-practice-page *::before,
+    .smart-practice-page *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* =========================================
+   MOCKMATE AI — SMART PRACTICE ALIGNMENT FIX
+========================================= */
+
+/* Setup screen: align back button with card */
+.smart-practice-page:has(> .practice-setup) > .practice-back {
+    display: flex;
+    width: fit-content;
+    margin-left: max(0px, calc((100% - 650px) / 2));
+    margin-bottom: 20px;
+}
+
+.smart-practice-page:has(> .practice-setup) > .practice-setup {
+    margin-top: 0;
+}
+
+/* Question and summary screens */
+.smart-practice-page:has(> .practice-question-card) > .practice-back {
+    display: flex;
+    width: fit-content;
+    margin-left: max(0px, calc((100% - 850px) / 2));
+    margin-bottom: 20px;
+}
+
+.smart-practice-page:has(> .practice-summary) > .practice-back {
+    display: flex;
+    width: fit-content;
+    margin-left: max(0px, calc((100% - 850px) / 2));
+    margin-bottom: 20px;
+}
+
+/* Mobile alignment */
+@media (max-width: 900px) {
+    .smart-practice-page > .practice-back {
+        margin-left: 0 !important;
+    }
+}

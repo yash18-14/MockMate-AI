@@ -1,0 +1,537 @@
+
+/* =========================================
+   MOCKMATE AI — INTERVIEW ROOM
+   MIDNIGHT SLATE THEME
+========================================= */
+
+.interview-room {
+    min-height: 100vh;
+    background:
+            radial-gradient(
+                    ellipse at 50% 0%,
+                    rgba(129, 112, 245, 0.10),
+                    transparent 48%
+            ),
+            #0B1020;
+    color: #E8ECF5;
+    font-family: inherit;
+    padding-bottom: 40px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.room-header {
+    min-height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(11, 16, 32, 0.94);
+    border-bottom: 1px solid #26334A;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(16px);
+}
+
+.room-back-button {
+    border: none;
+    background: transparent;
+    color: #A8B3C8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.room-back-button:hover {
+    color: #8170F5;
+}
+
+.room-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #F1F4FA;
+    font-size: 19px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.room-brand-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #8170F5, #6555D8);
+    color: white;
+    border-radius: 11px;
+    box-shadow: 0 5px 18px rgba(129, 112, 245, 0.25);
+}
+
+.room-type {
+    padding: 9px 15px;
+    background: rgba(129, 112, 245, 0.10);
+    border: 1px solid rgba(129, 112, 245, 0.24);
+    color: #B9AEFF;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.room-content {
+    width: min(900px, 90%);
+    margin: 48px auto;
+}
+
+.room-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.room-eyebrow {
+    display: inline-block;
+    color: #55C2D8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.room-heading h1 {
+    color: #F1F4FA;
+    font-size: 32px;
+    line-height: 1.3;
+    margin: 12px 0 8px;
+}
+
+.room-heading p {
+    color: #A5B1C7;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =========================================
+   INTERVIEW PROGRESS
+========================================= */
+
+.room-progress-card {
+    padding: 23px 26px;
+    background: #141C2E;
+    border: 1px solid #26364D;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+.room-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #E4EAF4;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.room-progress-info strong {
+    color: #A99AFF;
+    font-variant-numeric: tabular-nums;
+}
+
+.room-progress-track {
+    height: 9px;
+    background: #26344B;
+    border-radius: 20px;
+    margin: 17px 0 11px;
+    overflow: hidden;
+}
+
+.room-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6555D8, #8170F5);
+    border-radius: 20px;
+    transition: width 0.35s ease;
+    box-shadow: 0 0 12px rgba(129, 112, 245, 0.3);
+}
+
+.room-progress-label {
+    color: #8F9DB4;
+    font-size: 12px;
+}
+
+/* =========================================
+   QUESTION CARD
+========================================= */
+
+.room-question-card {
+    background: #141C2E;
+    border: 1px solid #293951;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.20);
+}
+
+.room-question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.room-question-number {
+    color: #A99AFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.room-ai-badge {
+    color: #72D4E5;
+    background: rgba(85, 194, 216, 0.08);
+    border: 1px solid rgba(85, 194, 216, 0.20);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.room-question-card h2 {
+    color: #F0F3F9;
+    font-size: 23px;
+    line-height: 1.65;
+    font-weight: 700;
+    margin: 0 0 30px;
+    overflow-wrap: anywhere;
+}
+
+.room-question-card label {
+    display: block;
+    color: #E4EAF4;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   ANSWER TEXTAREA
+========================================= */
+
+.room-question-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 210px;
+    padding: 19px;
+    background: #0E1627;
+    border: 1px solid #30415A;
+    border-radius: 13px;
+    resize: vertical;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #E8ECF5;
+    caret-color: #8170F5;
+    box-sizing: border-box;
+    transition:
+            border 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+}
+
+.room-question-card textarea::placeholder {
+    color: #718099;
+}
+
+.room-question-card textarea:focus {
+    background: #111C30;
+    border-color: #8170F5;
+    box-shadow: 0 0 0 3px rgba(129, 112, 245, 0.13);
+}
+
+.room-question-card textarea:disabled {
+    background: #192438;
+    color: #9AA8BD;
+    cursor: not-allowed;
+}
+
+.room-answer-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #8F9DB4;
+    font-size: 12px;
+    margin: 12px 0 23px;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.room-submit-button {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    background: linear-gradient(100deg, #6555D8, #8170F5);
+    color: white;
+    border: 1px solid rgba(185, 174, 255, 0.18);
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 7px 20px rgba(101, 85, 216, 0.20);
+}
+
+.room-submit-button:hover:not(:disabled) {
+    background: linear-gradient(100deg, #7464E8, #9384FF);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(101, 85, 216, 0.28);
+}
+
+.room-submit-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.room-submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =========================================
+   EVALUATION
+========================================= */
+
+.room-evaluation {
+    margin-top: 10px;
+}
+
+.room-score {
+    background: rgba(129, 112, 245, 0.09);
+    border: 1px solid rgba(129, 112, 245, 0.22);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.room-score span {
+    color: #B9AEFF;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.room-score strong {
+    color: #B9AEFF;
+    font-size: 36px;
+}
+
+.room-score small {
+    font-size: 15px;
+    color: #98A5BA;
+}
+
+.room-feedback,
+.room-suggestion {
+    padding: 21px;
+    background: #1C2940;
+    border: 1px solid #30415A;
+    border-radius: 13px;
+    margin-bottom: 16px;
+}
+
+.room-feedback h3 {
+    color: #72D4E5;
+    font-size: 15px;
+    margin: 0 0 11px;
+}
+
+.room-suggestion h3 {
+    color: #B9AEFF;
+    font-size: 15px;
+    margin: 0 0 11px;
+}
+
+.room-feedback p,
+.room-suggestion p {
+    color: #C0CCDD;
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.room-error {
+    color: #FFAAAA;
+    background: rgba(220, 38, 38, 0.10);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .room-header {
+        padding: 0 4%;
+    }
+
+    .room-content {
+        width: 92%;
+        margin: 32px auto;
+    }
+
+    .room-question-card {
+        padding: 26px;
+    }
+
+    .room-question-card h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .room-header {
+        min-height: 68px;
+        gap: 8px;
+    }
+
+    .room-back-button {
+        font-size: 12px;
+    }
+
+    .room-brand {
+        font-size: 14px;
+        gap: 7px;
+    }
+
+    .room-brand-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .room-type {
+        font-size: 10px;
+        padding: 7px 9px;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .room-content {
+        width: 92%;
+        margin: 27px auto;
+    }
+
+    .room-heading {
+        margin-bottom: 22px;
+    }
+
+    .room-heading h1 {
+        font-size: 25px;
+    }
+
+    .room-heading p {
+        font-size: 13px;
+    }
+
+    .room-progress-card {
+        padding: 19px;
+    }
+
+    .room-question-card {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .room-question-card h2 {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    .room-question-top {
+        margin-bottom: 21px;
+    }
+
+    .room-ai-badge {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+
+    .room-question-card textarea {
+        min-height: 180px;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .room-answer-footer {
+        font-size: 10px;
+    }
+
+    .room-submit-button {
+        min-height: 48px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .room-header {
+        padding: 0 10px;
+        gap: 6px;
+    }
+
+    .room-back-button {
+        font-size: 11px;
+    }
+
+    .room-brand {
+        font-size: 13px;
+        gap: 5px;
+    }
+
+    .room-brand-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .room-type {
+        max-width: 82px;
+        font-size: 9px;
+        padding: 6px 7px;
+    }
+
+    .room-question-card {
+        padding: 17px;
+    }
+}

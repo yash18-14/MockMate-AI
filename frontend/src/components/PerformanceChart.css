@@ -1,0 +1,128 @@
+
+/* ==========================================
+   MOCKMATE AI — PERFORMANCE SCORE CHART
+   MIDNIGHT SLATE DESIGN
+========================================== */
+
+.performance-chart-card {
+    position: relative;
+    min-width: 0;
+    padding: 26px;
+    overflow: hidden;
+    border: 1px solid #28354b;
+    border-radius: 17px;
+    background: #141c2e;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .15);
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.performance-chart-card:hover {
+    border-color: #3b4b65;
+    transform: translateY(-2px);
+}
+
+.performance-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.performance-chart-header h2,
+.performance-chart-card > h2 {
+    margin: 0;
+    color: #f4f6fc;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -.4px;
+}
+
+.performance-chart-header p,
+.performance-chart-card > p {
+    margin: 8px 0 0;
+    color: #a8b3c7;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.performance-chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.performance-chart-item {
+    min-width: 0;
+}
+
+.performance-chart-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.performance-chart-label span {
+    color: #c0cada;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.performance-chart-label strong {
+    color: #b5a8ff;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.performance-chart-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    background: #29364c;
+}
+
+.performance-chart-fill {
+    height: 100%;
+    min-width: 3px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8170f5, #55c2d8);
+    transition: width .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.performance-chart-item small {
+    display: block;
+    margin-top: 9px;
+    color: #8f9db2;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .performance-chart-card {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .performance-chart-header h2,
+    .performance-chart-card > h2 {
+        font-size: 16px;
+    }
+
+    .performance-chart-list {
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .performance-chart-card,
+    .performance-chart-fill {
+        transition: none !important;
+    }
+}

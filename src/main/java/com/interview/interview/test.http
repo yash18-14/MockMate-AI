@@ -1,0 +1,7 @@
+### Test POST API
+POST http://localhost:8080/student
+{
+  "name": "Yash Kumar",
+  "course": "B.Tech",
+  "year": 3
+}

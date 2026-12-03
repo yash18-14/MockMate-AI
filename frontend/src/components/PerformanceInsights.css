@@ -1,0 +1,169 @@
+
+/* =====================================
+   MOCKMATE AI — PERFORMANCE INSIGHTS
+===================================== */
+
+.performance-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.insight-card {
+    position: relative;
+    min-width: 0;
+    padding: 23px;
+    overflow: hidden;
+    background: linear-gradient(
+            145deg,
+            #17243a,
+            #141c2e 75%
+    );
+    border: 1px solid #293950;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    border-color: #465475;
+}
+
+.insight-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 21px;
+    color: #edf1fa;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+}
+
+.insight-card h2 span {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    background: rgba(129, 112, 245, 0.13);
+    border: 1px solid rgba(129, 112, 245, 0.18);
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.insight-card:nth-child(1) h2 span {
+    background: rgba(54, 201, 154, 0.12);
+    border-color: rgba(54, 201, 154, 0.2);
+}
+
+.insight-card:nth-child(2) h2 span {
+    background: rgba(233, 167, 101, 0.12);
+    border-color: rgba(233, 167, 101, 0.2);
+}
+
+.insight-card:nth-child(3) h2 span {
+    background: rgba(85, 194, 216, 0.12);
+    border-color: rgba(85, 194, 216, 0.2);
+}
+
+.insight-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.insight-card li {
+    position: relative;
+    padding: 11px 12px 11px 29px;
+    color: #b4c0d2;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.045);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.insight-card li::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    background: #8170f5;
+    border-radius: 50%;
+    box-shadow: 0 0 9px rgba(129, 112, 245, 0.4);
+}
+
+.insight-card:nth-child(1) li::before {
+    background: #36c99a;
+    box-shadow: 0 0 9px rgba(54, 201, 154, 0.35);
+}
+
+.insight-card:nth-child(2) li::before {
+    background: #e9a765;
+    box-shadow: 0 0 9px rgba(233, 167, 101, 0.35);
+}
+
+.insight-card:nth-child(3) li::before {
+    background: #55c2d8;
+    box-shadow: 0 0 9px rgba(85, 194, 216, 0.35);
+}
+
+.insight-empty {
+    display: flex;
+    align-items: center;
+    min-height: 95px;
+    padding: 15px;
+    margin: 0;
+    color: #8292aa;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed #34445d;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .performance-insights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insight-card:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .performance-insights-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .insight-card:nth-child(3) {
+        grid-column: auto;
+    }
+
+    .insight-card {
+        padding: 18px;
+    }
+
+    .insight-card h2 {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .insight-card {
+        transition: none;
+    }
+}
