@@ -2,7 +2,7 @@ package com.interview.interview;
 
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
+import java.util.Map;
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -49,13 +49,18 @@ public class AuthController {
     }
 
     @GetMapping("/profile")
-    public String getProfile(
+    public Map<String, String> getProfile(
             @RequestHeader("Authorization") String token) {
 
         String email = jwtService.extractEmail(
                 token.replace("Bearer ", "")
         );
 
-        return "Welcome " + email;
+        String name = email.split("@")[0];
+
+        return Map.of(
+                "name", name,
+                "email", email
+        );
     }
 }

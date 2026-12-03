@@ -43,6 +43,9 @@ function App() {
   const [notifications, setNotifications] = useState([])
   const [isNotificationOpen, setIsNotificationOpen] = useState(false)
 
+  // Dynamic logged-in user profile
+  const [currentUser, setCurrentUser] = useState(null)
+
   // Sidebar controls
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
@@ -69,6 +72,57 @@ function App() {
   const [performanceLoading, setPerformanceLoading] = useState(true)
   const [recentInterviews, setRecentInterviews] = useState([])
   const [historyLoading, setHistoryLoading] = useState(true)
+
+  // Fetch logged-in user's profile
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setCurrentUser(null)
+      return
+    }
+
+    const fetchProfile = async () => {
+      try {
+        const accessToken = sessionStorage.getItem('accessToken')
+
+        if (!accessToken) return
+
+        const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${accessToken}`
+          }
+        })
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch user profile')
+        }
+
+        const data = await response.json()
+
+        setCurrentUser({
+          name: data.name || '',
+          email: data.email || ''
+        })
+      } catch (error) {
+        console.error('Profile API error:', error)
+      }
+    }
+
+    fetchProfile()
+  }, [isAuthenticated])
+
+  // Dynamic name and avatar initials
+  const displayName =
+      currentUser?.name?.trim() ||
+      currentUser?.email?.split('@')[0] ||
+      'User'
+
+  const userInitials = displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(word => word[0].toUpperCase())
+      .join('') || 'U'
 
   // Close mobile sidebar
   const closeMobileSidebar = () => {
@@ -596,6 +650,7 @@ function App() {
       sessionStorage.removeItem('refreshToken')
 
       setIsAuthenticated(false)
+      setCurrentUser(null)
       setActivePage('Dashboard')
       setSelectedInterview(null)
       setActiveInterview(null)
@@ -734,8 +789,8 @@ function App() {
             <div className="brand-logo">M</div>
 
             <span className="brand-name">
-                        MockMate <span className="brand-highlight">AI</span>
-                    </span>
+            MockMate <span className="brand-highlight">AI</span>
+          </span>
           </div>
 
           <div className="sidebar-label">MENU</div>
@@ -754,8 +809,8 @@ function App() {
                   <span className="nav-icon">{item.icon}</span>
 
                   <span className="nav-item-text">
-                                {item.name}
-                            </span>
+                {item.name}
+              </span>
 
                   {item.name === 'New Interview' && (
                       <span className="nav-new">NEW</span>
@@ -783,10 +838,10 @@ function App() {
             </div>
 
             <div className="sidebar-profile">
-              <div className="avatar">YK</div>
+              <div className="avatar">{userInitials}</div>
 
               <div className="profile-details">
-                <strong>Your Profile</strong>
+                <strong>{displayName}</strong>
                 <span>Free Plan</span>
               </div>
 
@@ -863,12 +918,12 @@ function App() {
                       notification => !notification.read
                   ) && (
                       <span className="notification-badge">
-                                        {
-                                          notifications.filter(
-                                              notification => !notification.read
-                                          ).length
-                                        }
-                                    </span>
+                    {
+                      notifications.filter(
+                          notification => !notification.read
+                      ).length
+                    }
+                  </span>
                   )}
                 </button>
 
@@ -882,7 +937,7 @@ function App() {
                 )}
               </div>
 
-              <div className="top-avatar">YK</div>
+              <div className="top-avatar">{userInitials}</div>
             </div>
           </header>
 
@@ -912,10 +967,10 @@ function App() {
                   {/* Performance Header */}
                   <section className="performance-page-header">
                     <div>
-                                    <span className="performance-eyebrow">
-                                        <span className="performance-eyebrow-dot"></span>
-                                        YOUR PERSONAL ANALYTICS
-                                    </span>
+                  <span className="performance-eyebrow">
+                    <span className="performance-eyebrow-dot"></span>
+                    YOUR PERSONAL ANALYTICS
+                  </span>
 
                       <h1>
                         My <span>Performance</span>
@@ -991,7 +1046,7 @@ function App() {
                       </div>
 
                       <h1>
-                        Welcome back, <span>Yash</span>
+                        Welcome back, <span>{displayName}</span>
                         <span className="wave">✦</span>
                       </h1>
 
@@ -1206,9 +1261,9 @@ function App() {
                                 key={day.label + index}
                             >
                               <div className="activity-bar-area">
-                                                    <span className="activity-count">
-                                                        {day.count > 0 ? day.count : ''}
-                                                    </span>
+                          <span className="activity-count">
+                            {day.count > 0 ? day.count : ''}
+                          </span>
 
                                 <div
                                     className={`activity-bar ${
@@ -1230,8 +1285,8 @@ function App() {
                                         : 'day-label'
                                   }
                               >
-                                                    {day.label}
-                                                </span>
+                          {day.label}
+                        </span>
                             </div>
                         ))}
                       </div>
@@ -1296,9 +1351,9 @@ function App() {
                                         className="recommendation-item"
                                         key={index}
                                     >
-                                                        <span className="recommendation-bullet">
-                                                            ✦
-                                                        </span>
+                            <span className="recommendation-bullet">
+                              ✦
+                            </span>
 
                                       <p>{recommendation}</p>
                                     </div>
@@ -1422,11 +1477,11 @@ function App() {
                         ) : filteredInterviews.length === 0 ? (
 
                             <div className="table-row">
-                                                <span>
-                                                    {searchQuery.trim()
-                                                        ? 'No matching interviews found.'
-                                                        : 'No interviews yet. Start your first interview!'}
-                                                </span>
+                        <span>
+                          {searchQuery.trim()
+                              ? 'No matching interviews found.'
+                              : 'No interviews yet. Start your first interview!'}
+                        </span>
                             </div>
 
                         ) : (
@@ -1463,14 +1518,14 @@ function App() {
                                         <div>
                                           <strong>{interview.role}</strong>
                                           <span>
-                                                                    {interview.interviewType}
-                                                                </span>
+                                  {interview.interviewType}
+                                </span>
                                         </div>
                                       </div>
 
                                       <span className="table-date">
-                                                            {formatDate(interview.createdAt)}
-                                                        </span>
+                              {formatDate(interview.createdAt)}
+                            </span>
 
                                       <strong className="table-score">
                                         {interview.status === 'COMPLETED'
@@ -1488,8 +1543,8 @@ function App() {
                                                   : 'progress'
                                           }`}
                                       >
-                                                            {interview.status || 'Unknown'}
-                                                        </span>
+                              {interview.status || 'Unknown'}
+                            </span>
                                     </div>
                                 ))
 
@@ -1565,8 +1620,8 @@ function App() {
                         </p>
 
                         <span className="tip-footer">
-                                            A LITTLE PRACTICE GOES A LONG WAY
-                                        </span>
+                      A LITTLE PRACTICE GOES A LONG WAY
+                    </span>
                       </div>
                     </aside>
                   </section>
@@ -1576,8 +1631,8 @@ function App() {
                     <span>© 2026 MockMate AI</span>
 
                     <span>
-                                    Built to help you succeed in every interview.
-                                </span>
+                  Built to help you succeed in every interview.
+                </span>
                   </footer>
                 </>
             )}
