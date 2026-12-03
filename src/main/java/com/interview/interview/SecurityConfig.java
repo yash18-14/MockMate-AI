@@ -1,4 +1,3 @@
-
 package com.interview.interview;
 
 import jakarta.servlet.DispatcherType;
@@ -69,6 +68,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/").permitAll()
                         .requestMatchers(
                                 "/auth/register",
                                 "/auth/login",
