@@ -85,7 +85,16 @@ public class EvaluationService {
                 "\"suggestion\": \"How to improve\"}. " +
                 "Score must be an integer between 0 and 10.";
 
+        long geminiStartTime = System.currentTimeMillis();
+        System.out.println("Starting Gemini evaluation...");
+
         String aiResponse = geminiService.generateResponse(prompt);
+
+        System.out.println(
+                "Gemini evaluation time: "
+                        + (System.currentTimeMillis() - geminiStartTime)
+                        + " ms"
+        );
 
         try {
             // Remove Markdown code fences if Gemini adds them
@@ -142,7 +151,15 @@ public class EvaluationService {
             answer.setSuggestion(evaluation.getSuggestion());
             answer.setInterviewSession(session);
 
+            long saveStartTime = System.currentTimeMillis();
+
             answerRepository.save(answer);
+
+            System.out.println(
+                    "Database save time: "
+                            + (System.currentTimeMillis() - saveStartTime)
+                            + " ms"
+            );
 
             return evaluation;
 
